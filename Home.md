@@ -1,1 +1,1 @@
-Welcome to the something wiki!
+Fanfan's playground!
