@@ -1,52 +1,35 @@
 ```
 class Solution {
+    static boolean[][] v;
     public boolean exist(char[][] board, String word) {
-        res = false;
-        if (word.length() == 0) 
-            return true;
-        if (board.length > 0 && board[0].length > 0) {
-            for (int i = 0 ; i < word.length() ; i++) {
-                for (int row = 0 ; row < board.length; row++ ){
-                    for (int col =0; col < board[0].length; col++ ) {
-                        if (board[row][col] == word.charAt(i) ) {
-                            
-                        }
-                    }
+        v = new boolean[board.length][board[0].length];
+        boolean res = false;
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j< board[0].length; j++) {
+                if (search(board, word, 0, i, j)) {
+                    return true;
                 }
             }
-        } 
+        }
         return res;
     }
     
-    // 1D index of 
-    private List<int[]> neighbor(char[][]board, int row, int col, char letter) {
-        List<int[]> ns = new ArrayList<>();
-        
-        if (row-1 > 0 && board[row-1][col] == letter) {
-            int[] coors = new int[2];
-            coors[0] = row;
-            coors[1] = col;
-            ns.add(coors);
+    private boolean search(char[][] board, String word, int index, int row, int col) {
+        if (index == word.length()) {
+            return true;
         }
-        if (col -1 > 0 && board[row][col-1] == letter) {
-            int[] coors = new int[2];
-            coors[0] = row;
-            coors[1] = col-1;
-            ns.add(coors);
+        if (row < 0 || row >= board.length || col < 0 || col>= board[row].length|| word.charAt(index) != board[row][col] || v[row][col]) {
+            return false;
         }
-        if (row + 1 < board.length && board[row+1][col] == letter) {
-            int[] coors = new int[2];
-            coors[0] = row + 1;
-            coors[1] = col;
-            ns.add(coors);
+        v[row][col] = true;
+        if (search(board, word, index+1, row-1, col)||
+           search(board, word, index+1, row, col-1) ||
+           search(board, word, index+1, row+1, col) ||
+           search(board, word, index+1, row, col+1)) {
+            return true;
         }
-        if (col + 1 < board[0].length() &&  board[row][col+1] == letter) {
-            int[] coors = new int[2];
-            coors[0] = row;
-            coors[1] = col+1;
-            ns.add(coors);
-        }
-        return ns;
+        v[row][col] =false;
+        return false;
     }
 }
 ```
